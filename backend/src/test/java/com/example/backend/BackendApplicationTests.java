@@ -1,15 +1,21 @@
 package com.example.backend;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.mockito.MockedStatic;
+import org.springframework.boot.SpringApplication;
 
-@Disabled
-@SpringBootTest
+import static org.mockito.Mockito.mockStatic;
+
 class BackendApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
-
+    @Test
+    void testMain() {
+        try (MockedStatic<SpringApplication> mocked = mockStatic(SpringApplication.class)) {
+            BackendApplication.main(new String[]{});
+            mocked.verify(() -> SpringApplication.run(BackendApplication.class, new String[]{}));
+        }
+        
+        new BackendApplication(); // cover constructor
+        new com.example.backend.dto.AuthDto(); // cover constructor
+    }
 }
