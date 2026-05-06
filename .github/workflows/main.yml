@@ -44,4 +44,4 @@ jobs:
     steps:
     - uses: actions/checkout@v3
     - name: Test Docker Compose build
-      run: docker-compose build
+      run: docker compose build
